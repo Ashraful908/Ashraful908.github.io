@@ -1,0 +1,100 @@
+RELIEF MANAGEMENT SYSTEM - ENTITY RELATIONSHIP DIAGRAM
+=====================================================
+
+ENTITIES AND ATTRIBUTES:
+=======================
+
+1. AFFECTED_PERSON
+   ├── Person_id (PK)
+   ├── Name
+   ├── Contact
+   ├── Location
+   ├── Registration_date
+   ├── Family_size
+   └── Special_need
+
+2. RELIEF_REQUEST
+   ├── Request_id (PK)
+   ├── Urgency_level
+   ├── Request_type
+   ├── Status
+   ├── Description
+   └── Person_id (FK)
+
+3. AID_PACKAGE
+   ├── Package_id (PK)
+   ├── Package_status
+   ├── Dispatch_Time
+   ├── Delivery_Confirmation
+   ├── Request_id (FK)
+   └── Volunteer_id (FK)
+
+4. VOLUNTEER
+   ├── Volunteer_id (PK)
+   ├── Name
+   ├── Skills
+   ├── Available_status
+   └── Assigned_zone
+
+5. PACKAGE_CONTENT
+   ├── Content_id (PK)
+   ├── Quantity
+   ├── Quantity_unit
+   ├── Expiry_date
+   ├── Package_id (FK)
+   └── Item_id (FK)
+
+6. RELIEF_ITEM
+   ├── Item_id (PK)
+   ├── Item_name
+   └── Category
+
+7. WAREHOUSE
+   ├── Warehouse_id (PK)
+   ├── Location
+   ├── Contact
+   ├── Capacity
+   └── Current_capacity
+
+8. INVENTORY
+   ├── Inventory_id (PK)
+   ├── Quantity_available
+   ├── Expiry_date
+   ├── Restock_date
+   ├── Warehouse_id (FK)
+   └── Item_id (FK)
+
+RELATIONSHIPS:
+==============
+
+1. AFFECTED_PERSON (1) ──── Makes ──── (N) RELIEF_REQUEST
+   - One affected person can make many relief requests
+
+2. RELIEF_REQUEST (1) ──── Is_fulfilled_by ──── (1) AID_PACKAGE
+   - One relief request is fulfilled by exactly one aid package
+
+3. AID_PACKAGE (N) ──── Is_delivered_by ──── (1) VOLUNTEER
+   - Many aid packages are delivered by one volunteer
+
+4. AID_PACKAGE (1) ──── Contains ──── (N) PACKAGE_CONTENT
+   - One aid package contains many package contents
+
+5. PACKAGE_CONTENT (N) ──── Uses ──── (1) RELIEF_ITEM
+   - Many package contents use one relief item type
+
+6. VOLUNTEER (1) ──── Operates_at ──── (N) WAREHOUSE
+   - One volunteer operates at many warehouses
+
+7. WAREHOUSE (1) ──── Stores ──── (N) INVENTORY
+   - One warehouse stores many inventory records
+
+8. RELIEF_ITEM (1) ──── Is_listed_in ──── (N) INVENTORY
+   - One relief item type is listed in many inventory records
+
+NOTATION:
+=========
+- PK = Primary Key
+- FK = Foreign Key
+- (1) = One
+- (N) = Many
+- ──── = Relationship line
