@@ -1,0 +1,102 @@
+@startuml Relief Management System ER Diagram
+
+!define RECTANGLE class
+
+' Entity definitions
+RECTANGLE "Affected_Person" as AP {
+  + Person_id : String (PK)
+  --
+  Name : String
+  Contact : String
+  Location : String
+  Registration_date : Date
+  Family_size : Integer
+  Special_need : String
+}
+
+RECTANGLE "Relief_Request" as RR {
+  + Request_id : String (PK)
+  --
+  Urgency_level : String
+  Request_type : String
+  Status : String
+  Description : String
+  Person_id : String (FK)
+}
+
+RECTANGLE "Aid_Package" as APKG {
+  + Package_id : String (PK)
+  --
+  Package_status : String
+  Dispatch_Time : DateTime
+  Delivery_Confirmation : Boolean
+  Request_id : String (FK)
+  Volunteer_id : String (FK)
+}
+
+RECTANGLE "Volunteer" as VOL {
+  + Volunteer_id : String (PK)
+  --
+  Name : String
+  Skills : String
+  Available_status : String
+  Assigned_zone : String
+}
+
+RECTANGLE "Package_Content" as PC {
+  + Content_id : String (PK)
+  --
+  Quantity : Integer
+  Quantity_unit : String
+  Expiry_date : Date
+  Package_id : String (FK)
+  Item_id : String (FK)
+}
+
+RECTANGLE "Relief_Item" as RI {
+  + Item_id : String (PK)
+  --
+  Item_name : String
+  Category : String
+}
+
+RECTANGLE "Warehouse" as WH {
+  + Warehouse_id : String (PK)
+  --
+  Location : String
+  Contact : String
+  Capacity : Integer
+  Current_capacity : Integer
+}
+
+RECTANGLE "Inventory" as INV {
+  + Inventory_id : String (PK)
+  --
+  Quantity_available : Integer
+  Expiry_date : Date
+  Restock_date : Date
+  Warehouse_id : String (FK)
+  Item_id : String (FK)
+}
+
+' Relationships
+AP ||--o{ RR : "Makes"
+RR ||--|| APKG : "Is_fulfilled_by"
+APKG }o--|| VOL : "Is_delivered_by"
+APKG ||--o{ PC : "Contains"
+PC }o--|| RI : "Uses"
+VOL }o--o{ WH : "Operates_at"
+WH ||--o{ INV : "Stores"
+RI ||--o{ INV : "Is_listed_in"
+
+' Relationship labels
+AP -[hidden]down- RR : "1:N"
+RR -[hidden]down- APKG : "1:1"
+APKG -[hidden]down- VOL : "N:1"
+APKG -[hidden]down- PC : "1:N"
+PC -[hidden]down- RI : "N:1"
+VOL -[hidden]down- WH : "1:N"
+WH -[hidden]down- INV : "1:N"
+RI -[hidden]down- INV : "1:N"
+
+@enduml
